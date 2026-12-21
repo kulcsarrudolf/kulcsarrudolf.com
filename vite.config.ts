@@ -7,9 +7,9 @@ import { defineConfig } from "vite";
 import { HOST, HTTPS_PORT, httpsRedirect, readLocalCerts } from "./scripts/local-dev.ts";
 
 // Sent with every response. The site is never meant to be framed, and nothing
-// it opens in a new tab needs a handle back to it. A full Content-Security-
-// Policy is left out for now: the theme script and the JSON-LD are inline, so
-// one needs nonces threaded through the document first.
+// it opens in a new tab needs a handle back to it. The Content-Security-Policy
+// is not here: it names a nonce that is new for every response, so the request
+// middleware in src/start.ts sends it.
 const SECURITY_HEADERS = {
   "X-Frame-Options": "DENY",
   "Cross-Origin-Opener-Policy": "same-origin",

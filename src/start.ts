@@ -1,5 +1,6 @@
 import { createCsrfMiddleware, createMiddleware, createStart } from "@tanstack/react-start";
 
+import { buildContentSecurityPolicy, createNonce } from "@/server/csp";
 import { MARKDOWN_HEADERS, buildPostMarkdown, buildProjectMarkdown } from "@/server/markdown";
 
 type MarkdownTarget = { kind: "posts" | "projects"; slug: string };
@@ -51,11 +52,25 @@ const markdownMiddleware = createMiddleware({ type: "request" }).server(
   },
 );
 
+// Mints a nonce for the request, hands it to the router through the context
+// (see `getRouter`), and sends the policy that names it with the response.
+const cspMiddleware = createMiddleware({ type: "request" }).server(async ({ next }) => {
+  const nonce = createNonce();
+  const result = await next({ context: { nonce } });
+
+  result.response.headers.set(
+    "Content-Security-Policy",
+    buildContentSecurityPolicy(nonce, { dev: import.meta.env.DEV }),
+  );
+
+  return result;
+});
+
 // Server functions are same-origin RPC endpoints; refuse cross-site calls.
 const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [csrfMiddleware, markdownMiddleware],
+  requestMiddleware: [cspMiddleware, csrfMiddleware, markdownMiddleware],
 }));
