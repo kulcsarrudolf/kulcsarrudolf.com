@@ -27,7 +27,7 @@ export type CommandResult =
   | { kind: "list" }
   | { kind: "help" }
   | { kind: "clear" }
-  /** The countdown to the wedding, printed in the window. */
+  /** The wedding line, printed in the window. */
   | { kind: "wedding" }
   /** The sudoku, opened over the page. */
   | { kind: "sudoku" }

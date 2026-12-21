@@ -17,9 +17,8 @@ import globalsCss from "@/styles/globals.css?url";
 // The stylesheet already includes Font Awesome's CSS.
 config.autoAddCss = false;
 
-// Every page accepts `?lang=` (en/hu for the UI, plus ro on the wedding
-// countdown), so the parameter is validated once here and inherited by all
-// routes. Unknown values are kept as strings and narrowed where they are used.
+// Every page accepts `?lang=` (en/hu), so the parameter is validated once here
+// and inherited by all routes. Unknown values are kept as strings and narrowed where they are used.
 type RootSearch = { lang?: string };
 
 const structuredData = {
