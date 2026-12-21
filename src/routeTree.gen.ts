@@ -13,12 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as NrRouteImport } from './routes/nr'
 import { Route as QuotesRouteImport } from './routes/quotes'
-import { Route as RnRouteImport } from './routes/rn'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
-import { Route as RudolfAndNoraRouteImport } from './routes/rudolf-and-nora'
-import { Route as RudolfEsNoraRouteImport } from './routes/rudolf-es-nora'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PostsSlugRouteImport } from './routes/posts.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
@@ -44,34 +40,14 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NrRoute = NrRouteImport.update({
-  id: '/nr',
-  path: '/nr',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const QuotesRoute = QuotesRouteImport.update({
   id: '/quotes',
   path: '/quotes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RnRoute = RnRouteImport.update({
-  id: '/rn',
-  path: '/rn',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
   id: '/rss.xml',
   path: '/rss.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RudolfAndNoraRoute = RudolfAndNoraRouteImport.update({
-  id: '/rudolf-and-nora',
-  path: '/rudolf-and-nora',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RudolfEsNoraRoute = RudolfEsNoraRouteImport.update({
-  id: '/rudolf-es-nora',
-  path: '/rudolf-es-nora',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -100,12 +76,8 @@ export interface FileRoutesByFullPath {
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/nr': typeof NrRoute
   '/quotes': typeof QuotesRoute
-  '/rn': typeof RnRoute
   '/rss.xml': typeof RssDotxmlRoute
-  '/rudolf-and-nora': typeof RudolfAndNoraRoute
-  '/rudolf-es-nora': typeof RudolfEsNoraRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/posts/$slug': typeof PostsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -116,12 +88,8 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/nr': typeof NrRoute
   '/quotes': typeof QuotesRoute
-  '/rn': typeof RnRoute
   '/rss.xml': typeof RssDotxmlRoute
-  '/rudolf-and-nora': typeof RudolfAndNoraRoute
-  '/rudolf-es-nora': typeof RudolfEsNoraRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/posts/$slug': typeof PostsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -133,12 +101,8 @@ export interface FileRoutesById {
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/nr': typeof NrRoute
   '/quotes': typeof QuotesRoute
-  '/rn': typeof RnRoute
   '/rss.xml': typeof RssDotxmlRoute
-  '/rudolf-and-nora': typeof RudolfAndNoraRoute
-  '/rudolf-es-nora': typeof RudolfEsNoraRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/posts/$slug': typeof PostsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -151,12 +115,8 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/llms.txt'
-    | '/nr'
     | '/quotes'
-    | '/rn'
     | '/rss.xml'
-    | '/rudolf-and-nora'
-    | '/rudolf-es-nora'
     | '/sitemap.xml'
     | '/posts/$slug'
     | '/projects/$slug'
@@ -167,12 +127,8 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/llms.txt'
-    | '/nr'
     | '/quotes'
-    | '/rn'
     | '/rss.xml'
-    | '/rudolf-and-nora'
-    | '/rudolf-es-nora'
     | '/sitemap.xml'
     | '/posts/$slug'
     | '/projects/$slug'
@@ -183,12 +139,8 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/llms.txt'
-    | '/nr'
     | '/quotes'
-    | '/rn'
     | '/rss.xml'
-    | '/rudolf-and-nora'
-    | '/rudolf-es-nora'
     | '/sitemap.xml'
     | '/posts/$slug'
     | '/projects/$slug'
@@ -200,12 +152,8 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
-  NrRoute: typeof NrRoute
   QuotesRoute: typeof QuotesRoute
-  RnRoute: typeof RnRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
-  RudolfAndNoraRoute: typeof RudolfAndNoraRoute
-  RudolfEsNoraRoute: typeof RudolfEsNoraRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   PostsSlugRoute: typeof PostsSlugRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
@@ -242,13 +190,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/nr': {
-      id: '/nr'
-      path: '/nr'
-      fullPath: '/nr'
-      preLoaderRoute: typeof NrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/quotes': {
       id: '/quotes'
       path: '/quotes'
@@ -256,32 +197,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuotesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/rn': {
-      id: '/rn'
-      path: '/rn'
-      fullPath: '/rn'
-      preLoaderRoute: typeof RnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/rss.xml': {
       id: '/rss.xml'
       path: '/rss.xml'
       fullPath: '/rss.xml'
       preLoaderRoute: typeof RssDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rudolf-and-nora': {
-      id: '/rudolf-and-nora'
-      path: '/rudolf-and-nora'
-      fullPath: '/rudolf-and-nora'
-      preLoaderRoute: typeof RudolfAndNoraRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rudolf-es-nora': {
-      id: '/rudolf-es-nora'
-      path: '/rudolf-es-nora'
-      fullPath: '/rudolf-es-nora'
-      preLoaderRoute: typeof RudolfEsNoraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -320,12 +240,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
-  NrRoute: NrRoute,
   QuotesRoute: QuotesRoute,
-  RnRoute: RnRoute,
   RssDotxmlRoute: RssDotxmlRoute,
-  RudolfAndNoraRoute: RudolfAndNoraRoute,
-  RudolfEsNoraRoute: RudolfEsNoraRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   PostsSlugRoute: PostsSlugRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,

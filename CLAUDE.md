@@ -33,7 +33,7 @@ There are three exceptions, and adding a fourth means writing it down here:
 
 - `components/layout/navbar/Brand` renders `features/easter-egg/WelcomeModal` once the avatar ring fills: the modal has to sit outside the brand link, so the wiring lives there.
 - `features/easter-egg/WelcomeModal` renders a quote from `features/quotes` and opens `features/sudoku`, which is what the modal is for.
-- `features/terminal` reads the wedding date from `features/wedding/countdown`, floats `features/wedding/LovingAtmosphere` over the page, and opens `features/sudoku`, for the two commands `help` does not list, and opens `features/bisect` and `features/memory` for the `bisect` and `memory` commands, which it does list.
+- `features/terminal` reads the wedding line's copy from `features/wedding/translations`, floats `features/wedding/LovingAtmosphere` over the page, and opens `features/sudoku`, for the two commands `help` does not list, and opens `features/bisect` and `features/memory` for the `bisect` and `memory` commands, which it does list.
 
 Imports use `./` inside a folder and `@/` everywhere else.
 A component file exports its component as the default; hooks, data and helpers export names only.

@@ -12,11 +12,9 @@ const Terminal = lazy(() => import("./Terminal"));
 /**
  * The pages that carry no launcher. The home page has the terminal on it
  * already, with the same button in the same corner once it is closed, and two
- * of them would be one too many. The wedding invitation is not a page of this
- * site so much as a page of its own: it covers the shell with a full-bleed
- * design of its own, which the button would sit under rather than on.
+ * of them would be one too many.
  */
-const WITHOUT = new Set(["/", "/rudolf-and-nora", "/rudolf-es-nora", "/rn", "/nr"]);
+const WITHOUT = new Set(["/"]);
 
 /**
  * The terminal every other page carries: a button in the bottom right corner

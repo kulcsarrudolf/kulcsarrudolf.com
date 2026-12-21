@@ -46,7 +46,7 @@ describe("runCommand", () => {
     });
   });
 
-  it("counts down to the wedding for the names it is known by", () => {
+  it("prints the wedding line for the names it is known by", () => {
     for (const line of ["nr", "RN", "nr-wedding", "rn-wedding", "rudolf-and-nora", "cd nr/"]) {
       expect(runCommand(line)).toEqual({ kind: "wedding" });
     }
