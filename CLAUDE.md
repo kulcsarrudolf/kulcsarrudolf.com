@@ -18,15 +18,15 @@ When a file approaches the limit, split it along the seams it already has rather
 
 `src/` is arranged so that a file's folder says what may import it:
 
-| Folder                               | Holds                                                                                                                                                      | May import from                                           |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `routes/`                            | One file per URL: loader, `head`, and the page it renders. Convention-bound, stays thin                                                                    | anything                                                  |
-| `pages/`                             | What a route renders, composed from features and components. No Tailwind                                                                                   | `features`, `components`, `i18n`, `types`, `config`       |
-| `features/`                          | One folder per domain (blog, projects, contact, quotes, home, terminal, sudoku, bisect, memory, easter-egg, wedding): its components, hooks, data, stories | `components`, `i18n`, `lib`, `types`, `config`, `content` |
-| `components/`                        | Shared code only: `ui/` (primitives), `layout/` (the shell), `content/` (rendering posts and projects)                                                     | `i18n`, `lib`, `types`, `config`                          |
-| `server/`                            | Reading the content and building the plain-text responses. Reached only from `routes/` and `start.ts`                                                      | `types`, `config`, `content`                              |
-| `content/`                           | Everything authored: posts, projects, drafts, templates, quotes                                                                                            | `types`                                                   |
-| `i18n/`, `lib/`, `types/`, `config/` | Leaves                                                                                                                                                     | each other                                                |
+| Folder                               | Holds                                                                                                                                                                | May import from                                           |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `routes/`                            | One file per URL: loader, `head`, and the page it renders. Convention-bound, stays thin                                                                              | anything                                                  |
+| `pages/`                             | What a route renders, composed from features and components. No Tailwind                                                                                             | `features`, `components`, `i18n`, `types`, `config`       |
+| `features/`                          | One folder per domain (blog, projects, contact, feedback, quotes, home, terminal, sudoku, bisect, memory, easter-egg, wedding): its components, hooks, data, stories | `components`, `i18n`, `lib`, `types`, `config`, `content` |
+| `components/`                        | Shared code only: `ui/` (primitives), `layout/` (the shell), `content/` (rendering posts and projects)                                                               | `i18n`, `lib`, `types`, `config`                          |
+| `server/`                            | Reading the content and building the plain-text responses. Reached only from `routes/` and `start.ts`                                                                | `types`, `config`, `content`                              |
+| `content/`                           | Everything authored: posts, projects, drafts, templates, quotes                                                                                                      | `types`                                                   |
+| `i18n/`, `lib/`, `types/`, `config/` | Leaves                                                                                                                                                               | each other                                                |
 
 A feature never imports another feature, and a component never imports a feature.
 There are three exceptions, and adding a fourth means writing it down here:
@@ -51,7 +51,8 @@ Before writing markup, check whether one of these already covers it:
 | A short note above an element on hover or keyboard focus               | `components/ui/Tooltip`                            |
 | A quotation in a bordered card                                         | `features/quotes/QuoteCard`                        |
 | The `[HU]` marker on Hungarian content                                 | `components/content/LanguageBadge`                 |
-| A labelled form input or textarea                                      | `features/contact/FormField`                       |
+| A labelled form input or textarea                                      | `components/ui/FormField`                          |
+| The line under a form that says whether it was sent                    | `components/ui/FormStatus`                         |
 | Headings, body copy, links, a muted intro, small print                 | `components/ui/typography`                         |
 | A two-column grid of cards                                             | `components/ui/CardGrid`                           |
 | A rule between sections, with or without a label                       | `components/ui/Divider`                            |

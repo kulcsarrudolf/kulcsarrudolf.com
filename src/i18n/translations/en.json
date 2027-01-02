@@ -176,6 +176,22 @@
       "error": "Error submitting form. Please try again."
     }
   },
+  "feedback": {
+    "title": "Feedback",
+    "description": "I'd love your honest feedback on working with me this past year. It's anonymous: I don't ask for your name or email. It takes about 3 minutes. Write however you like.",
+    "questions": {
+      "oneWord": "One word that describes working with me this past year?",
+      "helpful": "A moment this past year when I was most helpful to you?",
+      "keep": "One thing I should keep doing.",
+      "stop": "One thing I should do less of, or stop.",
+      "start": "One thing I should start doing in 2027.",
+      "untold": "Anything you've wanted to tell me but haven't?"
+    },
+    "submit": "Send",
+    "sending": "Sending...",
+    "success": "Thank you! Your feedback was sent.",
+    "error": "Your feedback could not be sent. Please try again."
+  },
   "quotes": {
     "title": "Inspiring Thoughts",
     "description": "These quotes offer moments of clarity, encouragement, and perspective from voices that resonate. They serve as reminders to stay grounded, focused, and purposeful in everyday life."

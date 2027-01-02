@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import FormField from "./FormField";
 
 const meta = {
-  title: "Contact/FormField",
+  title: "UI/FormField",
   component: FormField,
   args: {
     id: "name",
@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A labelled input on the contact form. The `id` doubles as the control's `name`, so the submitted payload keys match the labels.",
+          "A labelled input, or a textarea when given `rows`. The `id` doubles as the control's `name`, so the submitted payload keys match the labels.",
       },
     },
   },
@@ -47,5 +47,15 @@ export const Optional: Story = {
     optionalNote: "optional",
     required: false,
     placeholder: "yoursite.com",
+  },
+};
+
+export const Multiline: Story = {
+  args: {
+    id: "keep",
+    label: "One thing I should keep doing.",
+    requiredMark: true,
+    placeholder: undefined,
+    rows: 4,
   },
 };

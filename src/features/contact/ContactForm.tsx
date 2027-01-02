@@ -1,6 +1,7 @@
 import Button from "@/components/ui/Button";
+import FormField, { FIELD_CONTROL } from "@/components/ui/FormField";
+import FormStatus from "@/components/ui/FormStatus";
 
-import FormField, { FIELD_CONTROL } from "./FormField";
 import { useContactForm } from "./useContactForm";
 
 export default function ContactForm() {
@@ -61,15 +62,9 @@ export default function ContactForm() {
       </div>
 
       {result && (
-        <div
-          className={`mt-4 p-4 rounded-lg text-center ${
-            result === t("contact.form.success")
-              ? "bg-green-50 text-green-800 border border-green-200 dark:bg-green-950/40 dark:text-green-300 dark:border-green-900"
-              : "bg-red-50 text-red-800 border border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-900"
-          }`}
-        >
+        <FormStatus tone={result === t("contact.form.success") ? "success" : "error"}>
           {result}
-        </div>
+        </FormStatus>
       )}
     </form>
   );
