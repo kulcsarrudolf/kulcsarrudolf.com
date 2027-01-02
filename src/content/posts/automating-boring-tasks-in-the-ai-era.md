@@ -52,11 +52,10 @@ It is a free, open-source CAD app, and it has a command-line tool that can open 
 With AI writing most of the code, I had a working tool in about 30 minutes.
 
 The tool is called [dwg-sheets](https://github.com/kulcsarrudolf/dwg-sheets), and it is around 3,000 lines of Python.
-It does the whole export without any clicking.
+It exports all the sheets at once.
 It finds each sheet by its title text, like `PL. NR. A07`, and takes the rectangle around it as the frame.
 It reads the scale from the text inside the frame, like `SCARA 1:200`.
 From the frame and the scale it calculates the page size, so a 270 m wide sheet at 1:200 becomes a 1350 mm wide PDF.
-I don't have to create any custom paper sizes.
 It also has a web page, so my father can upload a drawing and download the PDFs himself.
 
 ## What it does
@@ -106,7 +105,6 @@ I count all the times I will do a task in the coming years.
 I also pay attention to blockers.
 The saved time never made me start this project, but a missing laptop did.
 If a task depends on one specific computer or one specific person, that is a good reason to automate it.
-And if the tool helps someone else too, it is worth even more.
 My favourite part of this project is that my father doesn't have to wait for me.
 
 When I am not sure how to automate something, I like Dan Slimmon's idea of a [do-nothing script](https://blog.danslimmon.com/2019/07/15/do-nothing-scripting-the-key-to-gradual-automation/).
@@ -123,8 +121,7 @@ This tool is also an example of dogfooding: I built it for my own problem, and I
 I like working this way.
 When you use your own tools, you notice what is missing.
 Paul Graham wrote about this in [How to Get Startup Ideas](https://paulgraham.com/startupideas.html).
-Many big ideas started as side projects that looked like toys, built by people who needed them.
-A tool for one family's drawings will probably stay small, but it could also become useful for other engineers.
+A tool for one family's drawings will probably stay small, and that is fine.
 
 To be honest, most of my pet projects were abandoned.
 I started them, learned something, and moved on.
