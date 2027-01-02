@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as QuotesRouteImport } from './routes/quotes'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
@@ -33,6 +34,11 @@ const BlogRoute = BlogRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
+  '/feedback': typeof FeedbackRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/quotes': typeof QuotesRoute
   '/rss.xml': typeof RssDotxmlRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
+  '/feedback': typeof FeedbackRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/quotes': typeof QuotesRoute
   '/rss.xml': typeof RssDotxmlRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
+  '/feedback': typeof FeedbackRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/quotes': typeof QuotesRoute
   '/rss.xml': typeof RssDotxmlRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/contact'
+    | '/feedback'
     | '/llms.txt'
     | '/quotes'
     | '/rss.xml'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/contact'
+    | '/feedback'
     | '/llms.txt'
     | '/quotes'
     | '/rss.xml'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/contact'
+    | '/feedback'
     | '/llms.txt'
     | '/quotes'
     | '/rss.xml'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
+  FeedbackRoute: typeof FeedbackRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   QuotesRoute: typeof QuotesRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
+  FeedbackRoute: FeedbackRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   QuotesRoute: QuotesRoute,
   RssDotxmlRoute: RssDotxmlRoute,

@@ -176,6 +176,22 @@
       "error": "Hiba történt az űrlap küldése során. Kérlek próbáld újra."
     }
   },
+  "feedback": {
+    "title": "Visszajelzés",
+    "description": "Örülnék az őszinte véleményednek arról, milyen volt velem dolgozni az elmúlt évben. Névtelen: nem kérem a neved vagy az e-mail címed. Körülbelül 3 perc. Írj úgy, ahogy jólesik.",
+    "questions": {
+      "oneWord": "Egy szó, ami leírja, milyen volt velem dolgozni az elmúlt évben?",
+      "helpful": "Egy pillanat az elmúlt évből, amikor a legtöbbet segítettem neked?",
+      "keep": "Egy dolog, amit érdemes továbbra is csinálnom.",
+      "stop": "Egy dolog, amit kevesebbet kellene csinálnom, vagy abba kellene hagynom.",
+      "start": "Egy dolog, amit 2027-ben el kellene kezdenem.",
+      "untold": "Van valami, amit el szerettél volna mondani, de még nem tetted?"
+    },
+    "submit": "Küldés",
+    "sending": "Küldés folyamatban...",
+    "success": "Köszönöm! A visszajelzésed megérkezett.",
+    "error": "Nem sikerült elküldeni a visszajelzést. Kérlek, próbáld újra."
+  },
   "quotes": {
     "title": "Inspiráló Gondolatok",
     "description": "Néhány gondolat, amelyek inspirálnak és segíthetnek a mindennapokban."

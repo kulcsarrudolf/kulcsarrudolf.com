@@ -16,7 +16,7 @@ Blog post images use [zimme-zoom](https://www.npmjs.com/package/zimme-zoom), my 
 - `src/routes/` holds one file per URL.
   A route declares its `loader` (data), `head` (title, meta, canonical, JSON-LD) and the page it renders.
 - `src/pages/` holds what each route renders, composed from the pieces below.
-- `src/features/` holds one folder per domain (blog, projects, contact, quotes, home, the terminal, sudoku, bisect, Memory Blocks, the navbar easter egg, the wedding hearts) with its components, hooks and data.
+- `src/features/` holds one folder per domain (blog, projects, contact, feedback, quotes, home, the terminal, sudoku, bisect, Memory Blocks, the navbar easter egg, the wedding hearts) with its components, hooks and data.
 - `src/components/` holds only what features share: `ui/` primitives, the `layout/` shell, and `content/` for rendering posts and projects.
 - `src/content/` holds everything authored: the posts, the projects, the drafts and templates, and the quotes.
 - `src/server/content.ts` reads the Markdown at build time with `import.meta.glob`, so the deployed function never touches the filesystem.
@@ -183,10 +183,10 @@ Yarn itself is bumped with `yarn set version <version> --yarn-path`, which updat
 Client-side variables need the `VITE_` prefix.
 Copy [.env.example](./.env.example) to `.env.local` locally; for deployments, set them in the Vercel project settings.
 
-| Variable                    | Purpose                                         |
-| --------------------------- | ----------------------------------------------- |
-| `VITE_ENV`                  | Set to `production` to enable Vercel Analytics. |
-| `VITE_WEB3FORMS_ACCESS_KEY` | Web3Forms access key used by the contact form.  |
+| Variable                    | Purpose                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| `VITE_ENV`                  | Set to `production` to enable Vercel Analytics.              |
+| `VITE_WEB3FORMS_ACCESS_KEY` | Web3Forms access key used by the contact and feedback forms. |
 
 ## Adding a post or a project
 

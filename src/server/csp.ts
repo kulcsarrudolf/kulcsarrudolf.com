@@ -30,7 +30,7 @@ export function buildContentSecurityPolicy(nonce: string, { dev = false }: CspOp
     // Post images are served from Cloudinary.
     "img-src 'self' data: https://res.cloudinary.com",
     "font-src 'self'",
-    // The contact form posts straight to Web3Forms.
+    // The contact and feedback forms post straight to Web3Forms.
     `connect-src 'self' https://api.web3forms.com${dev ? " ws: wss:" : ""}`,
     "object-src 'none'",
     "base-uri 'self'",
