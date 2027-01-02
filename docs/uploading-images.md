@@ -40,6 +40,18 @@ Add `variant="diagram"` for a drawing that needs the full column to stay readabl
 <PostImage variant="diagram" src="..." alt="What the diagram shows" title="Caption in the viewer" />
 ```
 
+To show several images as a grid of small previews, put them inside `<PostGallery>`.
+Clicking one opens the viewer, which pages left and right through all of them:
+
+```md
+<PostGallery>
+  <PostImage src="..." alt="What the first image shows" title="Caption of the first image" />
+  <PostImage src="..." alt="What the second image shows" title="Caption of the second image" />
+</PostGallery>
+```
+
+The previews are square, so square images are not cropped.
+
 The URL carries `q_auto/f_auto`, so Cloudinary picks the quality and serves each browser the smallest format it supports (AVIF or WebP instead of a PNG, for example).
 
 Several files can go in one run:
