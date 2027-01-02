@@ -21,6 +21,16 @@ const PostImage = (props: ComponentProps<typeof LazyPostImage>) => (
   </ClientOnly>
 );
 
+const LazyPostGallery = lazy(() => import("@/components/content/PostGallery"));
+
+const PostGallery = (props: ComponentProps<typeof LazyPostGallery>) => (
+  <ClientOnly fallback={null}>
+    <Suspense fallback={null}>
+      <LazyPostGallery {...props} />
+    </Suspense>
+  </ClientOnly>
+);
+
 const MarkdownLink = ({ href, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) => {
   const isInternal = href?.startsWith("/") ?? false;
   const externalProps = isInternal ? {} : { target: "_blank", rel: "noopener noreferrer" };
@@ -55,7 +65,7 @@ const inBrowser = (Embed: ComponentType<EmbedProps>) => {
 
 type MarkdownBodyProps = {
   content: string;
-  /** What the page lets this document embed, beyond `<PostImage>`. */
+  /** What the page lets this document embed, beyond `<PostImage>` and `<PostGallery>`. */
   embeds?: Embeds;
   /** Passed to the wrapper, so a page can mark the body up as microdata. */
   itemProp?: string;
@@ -90,6 +100,9 @@ const MarkdownBody = ({ content, itemProp, embeds }: MarkdownBodyProps) => {
             },
             PostImage: {
               component: PostImage,
+            },
+            PostGallery: {
+              component: PostGallery,
             },
             ...wrapped,
           },
